@@ -651,121 +651,82 @@
     }
 
     /* ─── CTA BLOCK ─── */
-    #cta {
-      padding: 0 0 140px;
-    }
+    /* ─── CONTACTS ─── */
+    #contacts { padding: 140px 0; }
 
-    .cta-inner {
+    .contacts-inner {
       background: rgba(10, 15, 32, 0.60);
       backdrop-filter: blur(32px) saturate(160%);
       -webkit-backdrop-filter: blur(32px) saturate(160%);
       border: 1px solid rgba(255,255,255,0.10);
       border-radius: 28px;
-      padding: 100px 80px;
-      text-align: center;
+      padding: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
       position: relative;
       overflow: hidden;
     }
-    .cta-inner::before {
+    .contacts-inner::before {
       content: '';
       position: absolute;
       top: 0; left: 20%; right: 20%; height: 1px;
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.20), transparent);
     }
-    .cta-inner::after {
+    .contacts-inner::after {
       content: '';
       position: absolute;
-      top: -120px; left: 50%;
-      transform: translateX(-50%);
-      width: 600px; height: 320px;
-      background: radial-gradient(ellipse, rgba(80,130,255,0.12) 0%, transparent 70%);
+      top: -120px; right: -60px;
+      width: 400px; height: 320px;
+      background: radial-gradient(ellipse, rgba(80,130,255,0.10) 0%, transparent 70%);
       pointer-events: none;
     }
 
-    .cta-title {
-      font-size: clamp(36px, 5vw, 72px);
+    .contacts-text { position: relative; }
+    .contacts-text h2 {
+      font-size: clamp(32px, 4vw, 56px);
       font-weight: 700;
       line-height: 1.0;
       letter-spacing: -0.03em;
       text-transform: uppercase;
-      margin-bottom: 20px;
-      position: relative;
+      margin-bottom: 16px;
     }
-    .cta-sub {
-      font-size: 17px;
+    .contacts-text p {
+      font-size: 16px;
       color: var(--muted);
-      margin-bottom: 52px;
-      position: relative;
-    }
-    .cta-highlight {
-      color: var(--white);
-      font-weight: 600;
+      max-width: 380px;
+      line-height: 1.65;
     }
 
-    /* ─── FORM ─── */
-    .form-wrap {
-      max-width: 520px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-group.full { grid-column: span 2; }
-
-    .form-group input {
-      padding: 14px 18px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border-hover);
-      border-radius: 12px;
-      color: var(--white);
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .form-group input::placeholder { color: rgba(255,255,255,0.3); }
-    .form-group input:focus {
-      border-color: rgba(255,255,255,0.35);
-      background: rgba(255,255,255,0.07);
-    }
-    .form-group input.error { border-color: rgba(255,80,80,0.5); }
-
-    .form-submit {
-      width: 100%;
-      padding: 16px;
-      background: var(--white);
-      color: var(--black);
-      border: none;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.2s;
-      margin-top: 4px;
-      letter-spacing: -0.01em;
-    }
-    .form-submit:hover { opacity: 0.88; transform: translateY(-1px); }
-    .form-submit:active { transform: translateY(0); }
-
-    .form-success {
-      display: none;
-      padding: 28px;
-      background: rgba(80, 255, 150, 0.07);
-      border: 1px solid rgba(80, 255, 150, 0.2);
+    .contacts-link-wrap { position: relative; flex-shrink: 0; }
+    .contacts-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 32px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
       border-radius: 16px;
-      text-align: center;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      white-space: nowrap;
     }
-    .form-success.show { display: block; }
-    .form-success h4 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #5adf8a; }
-    .form-success p { font-size: 14px; color: var(--muted); }
+    .contacts-email:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.22);
+      transform: translateY(-2px);
+    }
+    .contacts-email svg { flex-shrink: 0; opacity: 0.6; }
+
+    @media (max-width: 768px) {
+      .contacts-inner { flex-direction: column; align-items: flex-start; padding: 44px 28px; }
+      .contacts-email { font-size: 15px; padding: 16px 22px; }
+    }
 
     /* ─── FOOTER ─── */
     footer {
@@ -850,8 +811,7 @@
       .hero-cta { flex-direction: column; align-items: flex-start; }
 
       #problem, #solution, #advantages, #audience { padding: 80px 0; }
-      #cta { padding: 0 0 80px; }
-      .cta-inner { padding: 60px 28px; border-radius: 20px; }
+      #contacts { padding: 80px 0; }
 
       .adv-grid { grid-template-columns: 1fr; }
       .audience-grid { grid-template-columns: 1fr; }
@@ -922,7 +882,7 @@
     <a href="#problem" onclick="closeMobileNav()">Проблема</a>
     <a href="#solution" onclick="closeMobileNav()">Решение</a>
     <a href="#advantages" onclick="closeMobileNav()">Преимущества</a>
-    <a href="#cta" onclick="closeMobileNav()">Запросить демо</a>
+    <a href="#contacts" onclick="closeMobileNav()">Контакты</a>
   </div>
 
   <!-- NAV -->
@@ -934,9 +894,9 @@
       <li><a href="#solution">Решение</a></li>
       <li><a href="#advantages">Преимущества</a></li>
       <li><a href="#audience">Клиенты</a></li>
-      <li><a href="#cta">О нас</a></li>
+      <li><a href="#contacts">Контакты</a></li>
     </ul>
-    <a href="#cta" class="btn-nav">Запросить демо</a>
+    <a href="#contacts" class="btn-nav">Связаться</a>
     <div class="hamburger" onclick="openMobileNav()">
       <span></span><span></span><span></span>
     </div>
@@ -957,8 +917,8 @@
           Каждое входящее сообщение анализируется в реальном времени. До того, как сотрудник успел ответить.
         </p>
         <div class="hero-cta reveal reveal-delay-3">
-          <a href="#cta" class="btn-primary">
-            Запросить демо
+          <a href="#contacts" class="btn-primary">
+            Связаться с нами
             <span class="arrow">
               <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
@@ -1124,8 +1084,8 @@
         <div class="adv-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;">
           <div style="font-size:48px;font-weight:700;letter-spacing:-0.04em;">1 день</div>
           <div style="font-size:13px;color:var(--muted);line-height:1.6;">Среднее время<br/>подключения к инфраструктуре<br/>клиента</div>
-          <a href="#cta" class="btn-primary" style="margin-top:8px;font-size:13px;padding:10px 20px;">
-            Попробовать
+          <a href="#contacts" class="btn-primary" style="margin-top:8px;font-size:13px;padding:10px 20px;">
+            Связаться
             <span class="arrow">
               <svg width="12" height="12" fill="none" viewBox="0 0 14 14"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
@@ -1168,35 +1128,22 @@
   <hr class="divider" />
 
   <!-- ═══════════════════════════ CTA ═══════════════════════════ -->
-  <section id="cta">
-    <div class="container" style="padding-top:140px;">
-      <div class="cta-inner">
-        <h2 class="cta-title reveal">
-          Защитите команду<br/>до следующей атаки
-        </h2>
-        <p class="cta-sub reveal reveal-delay-1">
-          <span class="cta-highlight">Первый пилот — бесплатно.</span> Подключение за 1 день.
-        </p>
-
-        <div class="form-wrap reveal reveal-delay-2">
-          <form id="demoForm" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <input type="text" id="name" name="name" placeholder="Ваше имя" required />
-              </div>
-              <div class="form-group">
-                <input type="text" id="company" name="company" placeholder="Компания" required />
-              </div>
-              <div class="form-group full">
-                <input type="email" id="email" name="email" placeholder="Email" required />
-              </div>
-            </div>
-            <button type="submit" class="form-submit">Оставить заявку</button>
-          </form>
-          <div class="form-success" id="formSuccess">
-            <h4>Заявка отправлена!</h4>
-            <p>Мы свяжемся с вами в течение одного рабочего дня для организации пилота.</p>
-          </div>
+  <!-- ═══════════════════════════ CONTACTS ═══════════════════════════ -->
+  <section id="contacts">
+    <div class="container">
+      <div class="contacts-inner reveal">
+        <div class="contacts-text">
+          <h2>Свяжитесь<br/>с нами</h2>
+          <p>Готовы ответить на вопросы, провести демонстрацию и обсудить условия пилота.</p>
+        </div>
+        <div class="contacts-link-wrap">
+          <a href="mailto:fantom.security@gmail.com" class="contacts-email">
+            <svg width="20" height="20" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="16" height="12" rx="2"/>
+              <path d="M2 7l8 5 8-5"/>
+            </svg>
+            fantom.security@gmail.com
+          </a>
         </div>
       </div>
     </div>
@@ -1205,7 +1152,7 @@
   <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
   <footer>
     <div class="footer-logo">Фантом<span>.</span></div>
-    <div class="footer-copy">© 2024 Фантом. Все права защищены.</div>
+    <div class="footer-copy">© 2026 Фантом. Все права защищены.</div>
     <a href="#" class="footer-link">Политика конфиденциальности</a>
   </footer>
 
@@ -1221,32 +1168,6 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(el => observer.observe(el));
-
-    // ─── FORM VALIDATION ───
-    const form = document.getElementById('demoForm');
-    const successMsg = document.getElementById('formSuccess');
-
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      let valid = true;
-
-      const name = document.getElementById('name');
-      const company = document.getElementById('company');
-      const email = document.getElementById('email');
-
-      [name, company, email].forEach(field => field.classList.remove('error'));
-
-      if (!name.value.trim()) { name.classList.add('error'); valid = false; }
-      if (!company.value.trim()) { company.classList.add('error'); valid = false; }
-      if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
-        email.classList.add('error'); valid = false;
-      }
-
-      if (valid) {
-        form.style.display = 'none';
-        successMsg.classList.add('show');
-      }
-    });
 
     // ─── MOBILE NAV ───
     function openMobileNav() {
